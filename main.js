@@ -1,26 +1,3 @@
-const compactMenu = document.querySelector(".menu-toggle");
-const mainNav = document.querySelector("#main-nav");
-
-function setMenu(open) {
-  compactMenu.setAttribute("aria-expanded", String(open));
-  mainNav.classList.toggle("is-open", open);
-}
-
-compactMenu.addEventListener("click", () => {
-  setMenu(compactMenu.getAttribute("aria-expanded") !== "true");
-});
-
-mainNav.addEventListener("click", (event) => {
-  if (event.target.closest("a")) setMenu(false);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && compactMenu.getAttribute("aria-expanded") === "true") {
-    setMenu(false);
-    compactMenu.focus();
-  }
-});
-
 const filters = [...document.querySelectorAll("[data-filter]")];
 const productCards = [...document.querySelectorAll("[data-product]")];
 const productNote = document.querySelector(".product-note");
@@ -97,7 +74,6 @@ function resizeIcons() {
   document.documentElement.style.setProperty("--icon-scale", String(scale));
 }
 
-desktop.addEventListener("change", () => setMenu(false));
 window.addEventListener("resize", resizeIcons);
 resizeIcons();
 
@@ -105,6 +81,16 @@ const textures = document.querySelector(".texture-stack");
 if (desktop.matches) {
   textures.scrollTop = (textures.scrollHeight - textures.clientHeight) / 2;
 }
+
+function updateTextureEdges() {
+  const remaining = textures.scrollHeight - textures.clientHeight - textures.scrollTop;
+  textures.toggleAttribute("data-more-above", textures.scrollTop > 1);
+  textures.toggleAttribute("data-more-below", remaining > 1);
+}
+
+textures.addEventListener("scroll", updateTextureEdges, { passive: true });
+window.addEventListener("resize", updateTextureEdges);
+updateTextureEdges();
 
 const weeklyToggle = document.querySelector("#weekly-toggle");
 const weeklyInsert = document.querySelector("#weekly-insert");

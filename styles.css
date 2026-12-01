@@ -38,16 +38,19 @@ main > section { position: relative; }
   align-items: center;
   justify-content: space-between;
   padding: 0 calc(28 * var(--u));
-  border: 1px solid #f4eee5;
+  border: 1px solid var(--header-border, #f4eee5);
   border-radius: calc(20 * var(--u));
   color: white;
   z-index: 2;
 }
-.header-logo { font: 400 calc(24 * var(--u))/1 var(--serif); letter-spacing: .4px; }
+.site-header[data-page="brand"] { --header-border: white; }
+.header-logo { font: 700 calc(30 * var(--u))/calc(24 * var(--u)) var(--serif); letter-spacing: .4px; }
 .site-header nav { display: flex; align-items: center; gap: calc(14 * var(--u)); font: 500 calc(12 * var(--u))/1.5 Inter, sans-serif; }
 .site-header nav a { display: grid; place-items: center; padding: calc(10 * var(--u)) calc(40 * var(--u)); border-radius: calc(20 * var(--u)); }
 .site-header nav a:hover, .hero-actions a:hover, .brand-message a:hover { background: #ffffff30; }
-.site-header nav a[aria-current="page"] { color: #30241d; background: #ffffff1a; }
+.site-header nav a[data-menu="shop"] { font: 500 calc(13 * var(--u))/calc(20 * var(--u)) "Noto Sans KR", sans-serif; }
+.site-header nav a[aria-current="page"] { background: #ffffff1a; box-shadow: inset 0 0 0 1px #ffffff38; }
+.site-header[data-page="home"] nav a[aria-current="page"] { color: #30241d; }
 .menu-toggle { display: none; }
 .hero-title { position: absolute; top: calc(300 * var(--u)); inset-inline: 5%; text-align: center; }
 .hero-title p { color: #5c5c5c; font: 500 calc(26 * var(--u))/calc(20 * var(--u)) "Noto Sans KR", sans-serif; }
@@ -89,6 +92,9 @@ main > section { position: relative; }
   scrollbar-width: none;
 }
 .texture-stack:focus-visible { outline-offset: -3px; }
+.texture-stack { mask-image: linear-gradient(to bottom, var(--texture-top, #000), #000 24px, #000 calc(100% - 24px), var(--texture-bottom, #000)); }
+.texture-stack[data-more-above] { --texture-top: transparent; }
+.texture-stack[data-more-below] { --texture-bottom: transparent; }
 .texture-stack figure { flex: 0 0 auto; aspect-ratio: 700 / 650; }
 .texture-stack figcaption {
   position: absolute;
@@ -208,12 +214,12 @@ main > section { position: relative; }
   .hero { height: min(760px, 100svh); min-height: 520px; }
   .hero-image { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 53% center; }
   .site-header { inset: 16px 5% auto; min-height: 56px; height: auto; padding: 10px 14px; background: #3a2a2340; }
-  .header-logo { font-size: 22px; }
+  .header-logo { font-size: 22px; line-height: 1; }
   .menu-toggle { display: block; padding: 6px 14px; border: 1px solid #fff9; border-radius: 100px; background: #ffffff20; }
   .site-header nav { display: none; position: absolute; inset: calc(100% + 6px) 0 auto; padding: 12px; background: #3a2a23; border-radius: 12px; }
   .site-header nav.is-open { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .site-header nav a { min-width: 0; min-height: 40px; padding: 6px; }
-  .site-header nav a[aria-current="page"] { color: white; }
+  .site-header[data-page="home"] nav a[aria-current="page"] { color: white; }
   .hero-title { top: 31%; }
   .hero-title p { font-size: 15px; color: #28221e; text-shadow: 0 0 8px #fff; }
   .hero-title h1 { font-size: clamp(49px, 11vw, 74px); }
@@ -312,6 +318,22 @@ main > section { position: relative; }
   .footer-bottom { flex-wrap: wrap; margin-top: 20px; font-size: 12px; }
   .footer-bottom > div { gap: 12px; }
 }
+@keyframes damori-reveal {
+  from { opacity: 0; transform: translateY(var(--reveal-offset, 8px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title, .about-hero-copy { animation: damori-reveal 400ms ease-out both; }
+  .hero-actions { animation: damori-reveal 400ms ease-out 110ms both; }
+  .weekly-insert:not([hidden]) { animation: damori-reveal 200ms ease-out both; }
+  .site-header nav a { transition: background-color 150ms ease-out; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .site-header nav.is-open { --reveal-offset: -6px; animation: damori-reveal 180ms ease-out both; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
 }

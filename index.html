@@ -6,20 +6,14 @@
   <meta name="description" content="종이와 화면에 담는, 나만의 기록. 투트랙 다이어리 브랜드 Damori.">
   <title>Damori — 나만의 기록을 담는 투트랙 다이어리</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="site-header.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero-image" src="assets/section-10077-1.png" alt="" fetchpriority="high">
-      <header class="site-header">
-        <a class="header-logo" href="#home">Damori</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">메뉴</button>
-        <nav id="main-nav" aria-label="주 메뉴">
-          <a href="#home" aria-current="page">HOME</a><a href="#brand">BRAND</a><a href="#record">RECORD</a>
-          <a href="#inserts">DIGITAL</a><a href="#products">PRODUCTS</a><a href="#shop">SHOP</a>
-        </nav>
-      </header>
+      <header class="site-header" data-page="home"></header>
       <div class="hero-title">
         <p>나만의 기록을 담는 투트랙 다이어리 브랜드</p>
         <h1 id="hero-title">Damori</h1>
@@ -148,7 +142,7 @@
 
     <section class="brand-message">
       <img class="cover" src="assets/section-10319-1.png" alt="" loading="lazy">
-      <div><h2>기록을 내 방식대로, 삶을 나답게</h2><p>Record things my way, live life my way</p><a href="#brand">브랜드 이야기 보기 <span aria-hidden="true">↗</span></a></div>
+      <div><h2>기록을 내 방식대로, 삶을 나답게</h2><p>Record things my way, live life my way</p><a href="about.html">브랜드 이야기 보기 <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
   <footer class="site-footer">
@@ -157,7 +151,7 @@
       <div class="footer-columns">
         <div><span>follow</span><span>instagram</span></div>
         <div><span>explore</span><a href="#record">focus desk</a><a href="#inserts">timelab</a><a href="#faq">support</a></div>
-        <div><a href="#brand">브랜드 이야기</a><span>공지사항</span><a href="#faq">자주 묻는 질문</a><span>고객 문의</span></div>
+        <div><a href="about.html">브랜드 이야기</a><span>공지사항</span><a href="#faq">자주 묻는 질문</a><span>고객 문의</span></div>
       </div>
     </div>
     <div class="footer-bottom"><small>© DAMORI. All rights reserved</small><div><span>이용약관</span><span>개인정보처리방침</span><span>사업자 정보</span></div></div>
