@@ -69,6 +69,17 @@ slideButtons.forEach((button, index) => {
 
 const desktop = window.matchMedia("(min-width: 768px)");
 
+const scrollCue = document.querySelector(".scroll-link");
+
+function stopScrollCue() {
+  if (window.scrollY <= 0) return;
+  scrollCue.classList.add("has-scrolled");
+  window.removeEventListener("scroll", stopScrollCue);
+}
+
+window.addEventListener("scroll", stopScrollCue, { passive: true });
+stopScrollCue();
+
 function resizeIcons() {
   const scale = desktop.matches ? document.documentElement.clientWidth / 1920 : 1;
   document.documentElement.style.setProperty("--icon-scale", String(scale));

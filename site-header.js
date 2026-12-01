@@ -8,7 +8,6 @@
     ["brand", "BRAND", "about.html"],
     ["record", "RECORD", home + "#record"],
     ["digital", "DIGITAL", isHome ? "#inserts" : "#timelab"],
-    ["products", "PRODUCTS", home + "#products"],
     ["shop", "SHOP", home + "#shop"],
   ];
   const menuLinks = links.map(([key, label, href]) => {
