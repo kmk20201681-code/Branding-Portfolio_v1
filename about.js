@@ -92,3 +92,87 @@ document.querySelector(".curator-reset").addEventListener("click", () => {
   media.forEach((input) => { input.checked = input.value === "digital"; });
   updateRecommendation();
 });
+
+const pack = document.querySelector(".about-packs");
+const packCovers = [...pack.querySelectorAll(".pack-thumbnails button")];
+const packImage = pack.querySelector(".pack-image");
+const packCount = pack.querySelector(".pack-count");
+const packStatus = pack.querySelector(".pack-status");
+const decreaseQuantity = pack.querySelector('[data-quantity="-1"]');
+const accessoryList = pack.querySelector(".pack-accessories");
+const accessoryButtons = [...accessoryList.querySelectorAll("button")];
+const scrollButtons = [...pack.querySelectorAll("[data-scroll]")];
+const cart = new Map();
+
+function selectPackCover(cover) {
+  packCovers.forEach((button) => button.setAttribute("aria-pressed", String(button === cover)));
+  packImage.src = cover.querySelector("img").getAttribute("src");
+  packImage.alt = `${cover.getAttribute("aria-label")} 색상 Damori 다이어리`;
+}
+
+function selectLinkedCover() {
+  const cover = packCovers.find((button) => `#${button.id}` === window.location.hash);
+  if (cover) selectPackCover(cover);
+}
+
+packCovers.forEach((cover) => cover.addEventListener("click", () => selectPackCover(cover)));
+window.addEventListener("hashchange", selectLinkedCover);
+link.addEventListener("click", () => {
+  const cover = packCovers.find((button) => `#${button.id}` === link.hash);
+  if (cover) selectPackCover(cover);
+});
+selectLinkedCover();
+
+pack.querySelectorAll("[data-quantity]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const quantity = Math.max(1, Number(packCount.value) + Number(button.dataset.quantity));
+    packCount.value = quantity;
+    decreaseQuantity.disabled = quantity === 1;
+  });
+});
+
+function togglePackButton(button, activeSymbol, inactiveSymbol) {
+  const active = button.getAttribute("aria-pressed") !== "true";
+  button.setAttribute("aria-pressed", String(active));
+  button.textContent = active ? activeSymbol : inactiveSymbol;
+}
+
+const favorite = pack.querySelector(".pack-favorite");
+favorite.addEventListener("click", () => togglePackButton(favorite, "♥", "♡"));
+accessoryButtons.forEach((button) => {
+  button.addEventListener("click", () => togglePackButton(button, "✓", "+"));
+});
+
+pack.querySelector(".pack-add").addEventListener("click", () => {
+  const cover = packCovers.find((button) => button.getAttribute("aria-pressed") === "true");
+  const color = cover.getAttribute("aria-label");
+  const quantity = Number(packCount.value);
+  cart.set(color, (cart.get(color) ?? 0) + quantity);
+  const selectedAccessories = accessoryButtons.filter((button) => button.getAttribute("aria-pressed") === "true");
+  selectedAccessories.forEach((button) => {
+    const product = button.closest("li").querySelector("h4").textContent;
+    cart.set(product, (cart.get(product) ?? 0) + 1);
+    togglePackButton(button, "✓", "+");
+  });
+  const total = [...cart.values()].reduce((sum, count) => sum + count, 0);
+  packStatus.textContent = `${color} 다이어리 ${quantity}개와 액세서리 ${selectedAccessories.length}개를 담았어요. 장바구니 총 ${total}개`;
+});
+
+function updateAccessoryControls() {
+  scrollButtons[0].disabled = accessoryList.scrollLeft <= 1;
+  scrollButtons[1].disabled = accessoryList.scrollLeft + accessoryList.clientWidth >= accessoryList.scrollWidth - 1;
+}
+
+scrollButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = accessoryList.firstElementChild.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(accessoryList).columnGap);
+    accessoryList.scrollBy({
+      left: Number(button.dataset.scroll) * (card.width + gap),
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+    });
+  });
+});
+accessoryList.addEventListener("scroll", updateAccessoryControls, { passive: true });
+new ResizeObserver(updateAccessoryControls).observe(accessoryList);
+updateAccessoryControls();
