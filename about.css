@@ -61,12 +61,12 @@
   min-height: calc(1076 * var(--u));
   background: #fcf8f1 url("assets/brand-index-paper.png") center / cover;
 }
-.about-origin .about-columns { grid-template-columns: 810fr 710fr; gap: calc(160 * var(--u)); }
-.origin-collage { position: relative; isolation: isolate; aspect-ratio: 1; }
+.about-origin .about-columns { grid-template-columns: minmax(0, calc(810 * var(--u))) minmax(0, calc(640 * var(--u))); gap: calc(100 * var(--u)); }
+.origin-collage { position: relative; isolation: isolate; aspect-ratio: 810 / 848; }
 .origin-collage img { position: absolute; object-fit: cover; }
-.origin-sketch { inset: 0; width: 100%; height: 100%; opacity: .25; mix-blend-mode: multiply; }
-.origin-tracing { top: 2.8%; left: 12.5%; width: 63%; height: 80%; opacity: .94; }
-.origin-portrait { top: 13.4%; right: 0; width: 66%; height: 83%; box-shadow: 3px 9px 22px #382b2120; }
+.origin-sketch { top: 3.3%; left: 0; width: 100%; height: 96.7%; opacity: .44; mix-blend-mode: multiply; }
+.origin-tracing { top: 6.13%; left: 12.96%; width: 62.96%; height: 76.18%; opacity: .94; box-shadow: 3px 5px 14px #382b2117; }
+.origin-portrait { top: 16.16%; right: 0; width: 66.05%; height: 79.01%; box-shadow: 3px 9px 22px #382b2120; }
 .about-page main .about-origin h2 { font-size: calc(44 * var(--u)); font-family: var(--batang); line-height: normal; margin: calc(21 * var(--u)) 0 calc(26 * var(--u)); }
 .about-origin .about-eyebrow { font: 400 calc(18 * var(--u))/normal var(--serif); }
 .about-origin-copy p:not(.about-eyebrow) { --copy-leading: 1.4; font-size: calc(20 * var(--u)); color: #60574f; }
@@ -141,9 +141,13 @@
 .about-focus, .about-timelab, .about-curator, .about-packs, .about-timelab-link { padding-block: calc(120 * var(--u)); }
 .about-dark { background: #231a16; color: #fff; }
 .about-dark-texture { opacity: .035; mix-blend-mode: multiply; }
+.about-focus, .about-timelab { --gutter: 8.333333%; }
 .about-focus { min-height: calc(1086 * var(--u)); }
-.about-focus-photo { width: 100%; height: calc(850 * var(--u)); object-fit: cover; }
-.about-focus .about-columns { gap: calc(92 * var(--u)); }
+.about-focus-photo, .about-timelab-photo { position: relative; width: 100%; overflow: hidden; }
+.about-focus-photo { height: calc(850 * var(--u)); }
+.about-focus-photo img { width: 100%; height: 116.72%; }
+.about-focus-photo::after, .about-timelab-photo::after { content: ""; position: absolute; inset: 0; background: #0003; pointer-events: none; }
+.about-focus .about-columns { gap: calc(122 * var(--u)); }
 .about-page .track-title { font: 500 calc(93 * var(--u))/1.022 "Cormorant Garamond", var(--serif); margin: calc(27 * var(--u)) 0; }
 .track-title + p { font-size: calc(23 * var(--u)); }
 .about-feature-list li { display: flex; gap: calc(16 * var(--u)); padding: calc(13 * var(--u)) 0 calc(15 * var(--u)); }
@@ -153,29 +157,32 @@
 .about-timelab { --copy-leading: 1.3; min-height: calc(1076 * var(--u)); background: #e5e0db; color: #352721; }
 .about-timelab .about-columns { gap: calc(74 * var(--u)); }
 .about-timelab .about-columns div > p:not(.about-eyebrow), .about-timelab .about-feature-list p { color: #6c6156; }
-.about-timelab-photo { width: 100%; height: calc(840 * var(--u)); object-fit: cover; }
+.about-timelab-photo { height: calc(840 * var(--u)); }
 .about-focus .about-feature-list p { --copy-leading: 1.2; }
 .about-timelab .about-feature-list h3 { font-size: calc(24 * var(--u)); line-height: 1.5; }
 .about-focus .about-eyebrow, .about-timelab .about-eyebrow { font: 400 calc(17 * var(--u))/1.3 var(--about-body); letter-spacing: calc(2.1 * var(--u)); }
 .about-focus .about-dark-texture { opacity: .05; }
 .about-timelab { background: linear-gradient(105deg, #e5e0db, #ded9d6); }
-.about-timelab .about-columns { grid-template-columns: 720fr 886fr; }
+.about-timelab .about-columns { grid-template-columns: 720fr 806fr; }
 .about-page main .about-timelab .track-title { font-size: calc(95 * var(--u)); line-height: 1.021; }
 .about-page main .about-feature-list { border-top: 1px solid #9f9186; margin-top: calc(18 * var(--u)); padding-top: calc(38 * var(--u)); }
 
-.about-core { overflow: hidden; background: white; }
+.about-core { --gutter: 7.291667%; overflow: hidden; background: white; }
 .about-core-backdrop { opacity: .2; }
-.about-core-grid { min-height: calc(1076 * var(--u)); }
+.about-core-grid { min-height: calc(1080 * var(--u)); }
 .about-core-copy { padding-top: calc(250 * var(--u)); }
 .about-page main .about-core-copy h2 { font: 700 calc(38 * var(--u))/1.5 var(--batang); }
 .about-core-copy p { --copy-leading: 1.4; margin-top: calc(16 * var(--u)); max-width: calc(495 * var(--u)); font-size: calc(22 * var(--u)); }
-.about-core article { position: absolute; isolation: isolate; text-align: center; color: #fffaf2; width: 24%; height: 58%; }
-.about-core article::before { content: ""; position: absolute; inset: 0; background: #21130e40; }
-.about-core article:nth-of-type(1) { top: 63.5%; left: 20.3%; width: 26.7%; }
-.about-core article:nth-of-type(2) { top: 0; left: 50.7%; }
-.about-core article:nth-of-type(3) { top: 50%; right: 0; }
+.about-core article { position: absolute; isolation: isolate; overflow: hidden; text-align: center; color: #fffaf2; }
+.about-core article:nth-of-type(1) { top: calc(478 * var(--u)); left: calc(448 * var(--u)); width: calc(422 * var(--u)); height: calc(637 * var(--u)); }
+.about-core article:nth-of-type(2) { top: calc(-171 * var(--u)); left: calc(1016 * var(--u)); width: calc(403 * var(--u)); height: calc(678 * var(--u)); display: grid; align-items: end; }
+.about-core article:nth-of-type(2)::before { content: ""; position: absolute; inset: 0; background: #0000001a; }
+.about-core article:nth-of-type(3) { top: calc(613 * var(--u)); left: calc(1332 * var(--u)); width: calc(404 * var(--u)); height: calc(693 * var(--u)); }
 .about-core article > div { position: relative; padding: calc(80 * var(--u)) 8% 0; }
-.about-core article:nth-of-type(2) > div { padding-top: calc(410 * var(--u)); }
+.about-core article:nth-of-type(2) > div { padding-block: 0 calc(80 * var(--u)); }
+@media (min-width: 768px) {
+  .about-core article:first-of-type .cover { left: -2.4%; width: 104.78%; height: 123.4%; object-fit: fill; }
+}
 .about-core article h3 { font: 700 calc(32 * var(--u))/1 var(--korean-serif); margin: calc(16 * var(--u)) 0 calc(8 * var(--u)); }
 .about-core article p { font: 400 calc(12 * var(--u))/1.6 "Noto Sans KR", sans-serif; }
 .about-core article .about-eyebrow { font: 700 calc(12 * var(--u))/1.4 var(--body); }
@@ -350,6 +357,10 @@
 .about-timelab-link .about-outline { line-height: 1.35; padding-inline: calc(22 * var(--u)); color: #352721; }
 .about-timelab-link .about-outline span { margin-inline-start: .35em; }
 .about-link-photo { width: 100%; aspect-ratio: 700 / 435; object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-timelab-link .about-outline span { display: inline-block; transition: translate 160ms ease-out; }
+  .about-timelab-link .about-outline:is(:hover, :focus-visible) span { translate: 3px 0; }
+}
 .about-page .site-footer { background: #22140e; }
 .about-page .footer-brand .wordmark { font-family: var(--display); font-weight: 400; }
 .about-page .footer-brand p { line-height: 1.55; }
@@ -394,13 +405,16 @@
   .about-page .about-two { min-height: 450px; }
   .about-two .cover { object-position: 60% center; }
   .track-links { margin-top: 45px; gap: 25px; font-size: 22px; flex-wrap: wrap; }
+  .about-focus, .about-timelab { --gutter: 6%; }
   .about-focus-photo, .about-timelab-photo { height: auto; aspect-ratio: 1; }
+  .about-focus-photo img { position: absolute; inset: 0; object-fit: cover; object-position: center top; }
   .about-page main .track-title, .about-page main .about-timelab .track-title { font-size: 58px; margin-block: 12px; }
   .about-feature-list h3, .about-timelab .about-feature-list h3 { font-size: 18px; }
   .about-feature-list li > span { font-size: 18px; }
   .about-feature-list li { padding: 8px 0; gap: 9px; }
   .track-title + p { font-size: 16px; }
   .about-page main .about-feature-list { padding-top: 15px; }
+  .about-core { --gutter: 6%; }
   .about-core-copy { padding: 0; }
   .about-page main .about-core-copy h2 { font-size: clamp(24px, 6vw, 32px); }
   .about-core-copy p { margin-bottom: 20px; }

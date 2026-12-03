@@ -176,3 +176,58 @@ scrollButtons.forEach((button) => {
 accessoryList.addEventListener("scroll", updateAccessoryControls, { passive: true });
 new ResizeObserver(updateAccessoryControls).observe(accessoryList);
 updateAccessoryControls();
+
+const sectionAnimations = new Set();
+
+function playSectionReveal(element, { distance, duration, delay = 0 }) {
+  const offset = window.matchMedia("(max-width: 767px)").matches ? distance / 2 : distance;
+  const animation = element.animate(
+    [
+      { opacity: 0, translate: `0 ${offset}px` },
+      { opacity: getComputedStyle(element).opacity, translate: "none" },
+    ],
+    { duration, delay, easing: "ease-out", fill: "backwards" },
+  );
+  sectionAnimations.add(animation);
+  const forgetAnimation = () => sectionAnimations.delete(animation);
+  animation.finished.then(forgetAnimation, forgetAnimation);
+}
+
+function sectionHasAnchor(element) {
+  const target = document.querySelector(":target");
+  return target && element.closest("section").contains(target);
+}
+
+if ("IntersectionObserver" in window) {
+  const collage = document.querySelector(".origin-collage");
+  const timeLabImage = document.querySelector(".about-link-photo");
+  const reveals = new Map([
+    [collage, () => {
+      collage.querySelectorAll("img").forEach((image, index) => {
+        playSectionReveal(image, { distance: 8, duration: 320, delay: index * 70 });
+      });
+    }],
+    [timeLabImage, () => playSectionReveal(timeLabImage, { distance: 8, duration: 320 })],
+  ]);
+  document.querySelectorAll(".about-challenges li > div").forEach((label, index) => {
+    reveals.set(label, () => playSectionReveal(label, { distance: 6, duration: 260, delay: index * 50 }));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ intersectionRatio, target }) => {
+      if (intersectionRatio < .2) return;
+      observer.unobserve(target);
+      if (!reducedMotion.matches && !sectionHasAnchor(target)) reveals.get(target)();
+    });
+  }, { threshold: .2 });
+  reveals.forEach((reveal, element) => observer.observe(element));
+}
+
+reducedMotion.addEventListener("change", () => {
+  if (reducedMotion.matches) sectionAnimations.forEach((animation) => animation.cancel());
+});
+window.addEventListener("hashchange", () => {
+  sectionAnimations.forEach((animation) => {
+    if (sectionHasAnchor(animation.effect.target)) animation.cancel();
+  });
+});
